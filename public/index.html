@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="A friendly AI assistant, ready to chat.">
+    <title>Chat with AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Chat navigation">
+        <a class="brand" href="/" aria-label="Brightside home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>brightside</span>
+        </a>
+        <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">＋</span> New chat</button>
+        <div class="sidebar-label">YOUR SPACE</div>
+        <div class="chat-history">
+          <div class="history-item active"><span class="history-icon" aria-hidden="true">◷</span><span>Today’s conversation</span></div>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="tip-card"><span class="tip-sparkle" aria-hidden="true">✳</span><strong>A little tip</strong><p>Be specific! The more you share, the more helpful your answers can be.</p></div>
+          <div class="profile"><div class="avatar user-avatar">Y</div><div class="profile-copy"><strong>You</strong><span>Your personal space</span></div><span class="profile-dots" aria-hidden="true">•••</span></div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span> brightside</div>
+          <div class="model-pill"><span class="status-dot"></span> AI assistant <span class="chevron" aria-hidden="true">⌄</span></div>
+          <button class="icon-button" id="clear-chat" type="button" aria-label="Start a new chat" title="Start a new chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6.5 7l.8 13h9.4l.8-13M9 7V4h6v3"/></svg></button>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite" aria-label="Conversation">
+          <div class="welcome" id="welcome">
+            <div class="welcome-icon" aria-hidden="true"><span class="brand-mark"><span></span><span></span><span></span><span></span></span></div>
+            <p class="eyebrow">YOUR FRIENDLY AI SIDEKICK</p>
+            <h1>Hey there! <span class="wave" aria-hidden="true">✳</span><br>What’s on your mind?</h1>
+            <p class="welcome-description">Ask me anything, talk through an idea, or just say hello. I’m here to help.</p>
+            <div class="suggestions" aria-label="Try asking">
+              <button class="suggestion" type="button" data-prompt="Help me plan a fun weekend">✦ <span>Plan a fun weekend</span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" type="button" data-prompt="Explain something interesting in a simple way">◎ <span>Teach me something new</span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" type="button" data-prompt="Give me a creative idea for today">✎ <span>Give me a little inspiration</span><span class="suggestion-arrow">↗</span></button>
+            </div>
+          </div>
+          <div class="messages" id="messages"></div>
+        </section>
+
+        <div class="composer-area">
+          <form class="composer" id="chat-form">
+            <label class="visually-hidden" for="message-input">Message the AI assistant</label>
+            <textarea id="message-input" rows="1" maxlength="4000" placeholder="Message your AI assistant..."></textarea>
+            <div class="composer-footer"><span class="composer-hint"><span class="keyboard-icon">↵</span> Enter to send</span><button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
+          </form>
+          <p class="disclaimer">AI can make mistakes. Double-check anything important.</p>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
